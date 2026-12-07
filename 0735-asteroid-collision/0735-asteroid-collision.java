@@ -7,50 +7,28 @@ class Solution {
         for(int i = 0; i < asteroids.length; i ++) {
              
              int ans = asteroids[i];
+             boolean survive = true;
 
-             if(st.isEmpty()) {
-                st.push(ans);
-             }
+             while(survive && !st.isEmpty() && ans < 0 && st.peek() > 0) {
 
-             else if(st.peek() > 0  && ans > 0 || st.peek() < 0 && ans < 0) {
-
-                
-                 st.push(ans);
-                
-             }
-
-             else if(st.peek() > 0 && ans < 0 && st.peek() == Math.abs(ans)) {
-                st.pop();
-             }
-
-            
-
-           
-
-            else if(st.peek() > 0 && ans < 0) {
-
-                 int val  = Math.abs(ans);
-
-                 while(!st.isEmpty() && st.peek() < val && st.peek() > 0 && ans < 0) {
-                          
-                         
-                   
+                  if(Math.abs(st.peek()) < Math.abs(ans)) {
                     st.pop();
-                    
+                  }
 
-                 }
-
-                 if(!st.isEmpty() && st.peek() == val) {
+                  else if(Math.abs(st.peek()) == Math.abs(ans)) {
+                    survive = false;
                     st.pop();
-                 }
+                  }
+                  else {
+                     survive = false;
+                  }
+             }
 
-                 else if(st.isEmpty() || st.peek() == ans || st.peek() > 0  && ans > 0 || st.peek() < 0 && ans < 0) {
-                    st.push(ans);
-                 }
-            }
-            else {
+             if(survive) {
                 st.push(ans);
-            }
+
+             }
+             
         }
 
         return st.stream().mapToInt(Integer::intValue).toArray();
